@@ -79,3 +79,10 @@ daemon running (v0.6.2)
 - Seat creation attempted on BOTH transports (opencode, then acp/antigravity): both end with "timed out waiting for peer dark-factory-fc8be66c to connect".
 - Daemon log shows the cause: the BAND room-feed websocket repeatedly fails with "ws connect: received corrupt message of type InvalidContentType" and backs off up to 300 s, while plain HTTPS to app.band.ai/auth.band.ai returns 200. Reading: REST works through this VM's egress proxy, the realtime websocket does not, so local peers cannot attach to the BAND hub from this VM.
 - Everything else is ready: account + machine sign-in, daemon, providers, mandate files, public repo. Next options: retry on a different network path (e.g. run the factory seats from the Box machine), or retest later in case the proxy path changes.
+
+## Update 7 Des ~20:48 WIB — Box route also blocked at peer connect
+- Box (Ubuntu 24.04, US network) fully set up: band+jam 0.6.2, daemon running, device sign-in completed (whoami Brillian @kangrian07, same account id), repo cloned to ~/work/noesis-dark-factory, antigravity-acp provider installed in ~7 s.
+- Seat creation on Box (acp/antigravity) failed the SAME way as on the VM: "timed out waiting for peer to connect"; peer log Starting → Reconnecting ×5 → Stopped.
+- Box daemon log adds the clearer error: room-feed websocket fails with "Network is unreachable (os error 101)" while plain HTTPS to app.band.ai returns 200. On the VM the same feed failed with "received corrupt message of type InvalidContentType". Both sandboxes break the BAND realtime socket; REST works, the hub socket peers need does not.
+- Box hibernated after the attempt (credit burn stopped). Box write tools added for this task removed again; the earlier Zendesk widening left untouched.
+- Conclusion tonight: seats cannot be created from either machine until BAND's realtime socket works from a sandboxed network. Retry at the 12 Dec task reveal (and/or try the Desktop GUI room flow in Box, which uses the same daemon). All other prep is done and pushed.
