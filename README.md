@@ -21,20 +21,19 @@ Submisi tutup **21 Des 17:00 UTC (22 Des 00:00 WIB)**.
 - [x] Terdaftar dan Approved di Starfield Labs
 - [x] FACTORY.md tertulis
 - [x] 4 berkas mandat generik tertulis (syarat minimal 3 kursi)
-- [x] Repo lokal disiapkan (git init) — tinggal didorong ke repo GitHub publik
+- [x] Repo GitHub publik LIVE: https://github.com/kangrian07-wq/noesis-dark-factory (semua berkas terunggah dan terverifikasi 7 Des 2026)
 
 ## Yang masih harus dikerjakan
 
 ### Langkah Baginda (sekali jalan)
 - [x] Buat akun BAND gratis di https://app.band.ai (tanpa kartu) — SELESAI 7 Des 2026 19:36 WIB, akun Brillian Fikhra Andrian (kangrian07@gmail.com), akun personal tanpa workspace bernama; dashboard web tidak memuat pembuatan kursi (kursi dibuat di BAND Desktop)
-- [ ] Buat repo GitHub **publik** kosong bernama `noesis-dark-factory` di akun kangrian07-wq
-      (konektor GitHub Noesis tidak bisa membuat repo baru; setelah repo ada, Noesis dorong semua berkas ini)
+- [x] Buat repo GitHub **publik** kosong bernama `noesis-dark-factory` di akun kangrian07-wq — SELESAI dibuat Baginda 7 Des 2026 19:36 WIB
 
 ### Langkah Noesis (setelah dua langkah di atas)
 - [ ] Unduh dan pasang BAND Desktop + CLI + plugin coding-agent, jalankan readiness check-nya
 - [ ] Buat 4 kursi agen di BAND Desktop, tempel isi `mandates/` sebagai mandat tiap kursi
 - [ ] Hubungkan model open-weight kecil lewat API (strategi small-model untuk hadiah Starfield)
-- [ ] Dorong folder ini ke repo publik
+- [x] Dorong folder ini ke repo publik
 - [ ] Satu latihan penuh (practice run) dengan tugas contoh sebelum 14 Des, dicatat di `practice-runs/`
 
 ## Syarat submisi (dari halaman resmi, jangan sampai kena diskualifikasi)
