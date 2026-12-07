@@ -67,3 +67,15 @@ daemon running (v0.6.2)
 3. **4 kursi agen belum dibuat** — menunggu sign-in (blocker 1). Berkas mandatnya sudah siap di `mandates/`.
 4. Baris preflight "Claude Code integration: not installed" bukan kegagalan untuk rencana kita (runtime = OpenCode),
    tetapi bila nanti ingin memakai Claude Code sebagai runtime tambahan, plugin `band plugin install` baru bisa jalan setelah Claude Code terpasang.
+
+## Update 7 Des ~20:25 WIB — sign-in done, runtime hunt
+- `band init` device flow completed: whoami = Brillian Fikhra Andrian @kangrian07; doctor shows 1 account OK after jamd restart.
+- Seat creation via OpenCode FAILED: peer timed out connecting. Root cause chain: OpenCode has no provider auth; its built-in free models (opencode/*) all answer FreeUsageLimitError (global free limit reached tonight, verified by direct API calls).
+- Gemini CLI 0.72.1 installed as alternative runtime; Google OAuth code flow completed twice but the CLI then dropped the OAuth credentials and fell back to asking for a Gemini API key (settings selectedType flipped to gemini-api-key, oauth_creds.json removed). Not pursued further tonight.
+- Antigravity CLI (agy 1.5.21) already present and signed in on this VM (answered a test prompt OK). BAND provider `antigravity-acp` (Band-managed 1.4.0, 336 MB) downloading; seats to be created on the Antigravity ACP transport once installed.
+
+## Update 7 Des ~20:37 WIB — seat creation blocked on BAND realtime websocket
+- Antigravity provider `antigravity-acp` installed (Band-managed 1.4.0). `agy` itself verified working and signed in.
+- Seat creation attempted on BOTH transports (opencode, then acp/antigravity): both end with "timed out waiting for peer dark-factory-fc8be66c to connect".
+- Daemon log shows the cause: the BAND room-feed websocket repeatedly fails with "ws connect: received corrupt message of type InvalidContentType" and backs off up to 300 s, while plain HTTPS to app.band.ai/auth.band.ai returns 200. Reading: REST works through this VM's egress proxy, the realtime websocket does not, so local peers cannot attach to the BAND hub from this VM.
+- Everything else is ready: account + machine sign-in, daemon, providers, mandate files, public repo. Next options: retry on a different network path (e.g. run the factory seats from the Box machine), or retest later in case the proxy path changes.
