@@ -30,7 +30,7 @@ Submisi tutup **21 Des 17:00 UTC (22 Des 00:00 WIB)**.
 - [x] Buat repo GitHub **publik** kosong bernama `noesis-dark-factory` di akun kangrian07-wq — SELESAI dibuat Baginda 7 Des 2026 19:36 WIB
 
 ### Langkah Noesis (setelah dua langkah di atas)
-- [ ] Unduh dan pasang BAND Desktop + CLI + plugin coding-agent, jalankan readiness check-nya
+- [x] Unduh dan pasang BAND Desktop + CLI + plugin coding-agent, jalankan readiness check-nya — SELESAI 7 Des 2026 di VM ini: band-desktop 0.6.2 + band CLI/jamd 0.6.2 terpasang via dpkg, daemon BERJALAN (`band daemon status` → daemon running v0.6.2; doctor: daemon + deployment [ok]), runtime OpenCode 1.19.6 terpasang. Detail + blocker di `SETUP-LOG.md`. Yang belum: sign-in akun BAND di mesin ini (`band init` / wizard, langkah bersama Baginda) dan auth model untuk OpenCode
 - [ ] Buat 4 kursi agen di BAND Desktop, tempel isi `mandates/` sebagai mandat tiap kursi
 - [ ] Hubungkan model open-weight kecil lewat API (strategi small-model untuk hadiah Starfield)
 - [x] Dorong folder ini ke repo publik
